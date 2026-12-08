@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islam Nusantara – Sejarah Masuknya Islam di Nusantara (SKI Kelas VI)</title>
+  <style>
+    :root {
+      --hijau-utama: #0f5132;
+      --hijau-sedang: #198754;
+      --hijau-muda: #e8f5e9;
+      --emas-utama: #d4a017;
+      --emas-terang: #f6e08b;
+      --emas-lembut: #fffbeb;
+      --putih: #ffffff;
+      --latar: #f4f7f5;
+      --teks-gelap: #1e293b;
+      --teks-abu: #475569;
+      --radius: 16px;
+      --bayangan: 0 8px 24px rgba(15, 81, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--latar);
+      color: var(--teks-gelap);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: 60px;
+    }
+
+    /* HEADER ISLAMI */
+    header {
+      background: linear-gradient(135deg, var(--hijau-utama) 0%, #146c43 100%);
+      color: var(--putih);
+      padding: 24px 20px 28px;
+      text-align: center;
+      border-bottom: 5px solid var(--emas-utama);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "☪ ✦ ☪";
+      display: block;
+      color: var(--emas-terang);
+      letter-spacing: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      color: var(--emas-terang);
+      font-size: 1rem;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .badge-siswa {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--emas-utama);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--putih);
+    }
+
+    /* NAVIGASI UTAMA */
+    nav {
+      background: var(--putih);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 960px) {
+      nav {
+        justify-content: center;
+      }
+    }
+
+    .nav-btn {
+      border: 2px solid transparent;
+      background: var(--hijau-muda);
+      color: var(--hijau-utama);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: #d1e7dd;
+    }
+
+    .nav-btn.aktif {
+      background: var(--hijau-utama);
+      color: var(--putih);
+      border-color: var(--emas-utama);
+    }
+
+    /* CONTAINER & HALAMAN */
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .halaman {
+      display: none;
+      animation: muncul 0.35s ease;
+    }
+
+    .halaman.aktif {
+      display: block;
+    }
+
+    @keyframes muncul {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KARTU KONTEN */
+    .kartu {
+      background: var(--putih);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--bayangan);
+      border-top: 4px solid var(--hijau-sedang);
+    }
+
+    .kartu-emas {
+      border-top-color: var(--emas-utama);
+      background: linear-gradient(to bottom, var(--emas-lembut), var(--putih) 90px);
+    }
+
+    h2.judul-bab {
+      color: var(--hijau-utama);
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      color: var(--hijau-utama);
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+
+    /* FORM IDENTITAS */
+    .form-grup {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--hijau-utama);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--hijau-sedang);
+    }
+
+    /* TOMBOL AKSI */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--hijau-sedang);
+      color: var(--putih);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--hijau-utama);
+      transform: translateY(-1px);
+    }
+
+    .btn-emas {
+      background: var(--emas-utama);
+      color: #1a1a1a;
+    }
+
+    .btn-emas:hover {
+      background: #b88911;
+      color: var(--putih);
+    }
+
+    .btn-garis {
+      background: var(--putih);
+      color: var(--hijau-utama);
+      border: 2px solid var(--hijau-utama);
+    }
+
+    .btn-garis:hover {
+      background: var(--hijau-muda);
+    }
+
+    .baris-tombol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* GRID MATERI */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .kotak-teori {
+      background: var(--hijau-muda);
+      border: 2px solid #b7e4c7;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .kotak-teori .tag {
+      display: inline-block;
+      background: var(--emas-utama);
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .kotak-jalur {
+      background: #f8fafc;
+      border-left: 5px solid var(--emas-utama);
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+
+    /* LINIMASA */
+    .linimasa {
+      border-left: 4px solid var(--emas-utama);
+      padding-left: 20px;
+      margin-left: 10px;
+    }
+
+    .item-linimasa {
+      position: relative;
+      margin-bottom: 20px;
+      background: var(--hijau-muda);
+      padding: 14px 18px;
+      border-radius: 12px;
+    }
+
+    .item-linimasa::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 18px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--hijau-utama);
+      border: 3px solid var(--emas-utama);
+    }
+
+    .tahun-badge {
+      font-weight: 800;
+      color: var(--hijau-utama);
+      background: var(--emas-terang);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* WALI SONGO CARD */
+    .wali-card {
+      background: var(--putih);
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .wali-card:hover {
+      border-color: var(--emas-utama);
+    }
+
+    /* ILUSTRASI SVG */
+    .ilustrasi-box {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+      border: 2px solid #bae6fd;
+    }
+
+    .caption-gambar {
+      font-size: 0.88rem;
+      color: var(--teks-abu);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* VIDEO CONTAINER */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0f172a;
+      margin-top: 12px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* KUIS PILIHAN GANDA */
+    .soal-item {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .opsi-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--putih);
+      border: 2px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--teks-gelap);
+    }
+
+    .opsi-label:hover {
+      border-color: var(--hijau-sedang);
+      background: var(--hijau-muda);
+    }
+
+    .opsi-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--hijau-utama);
+    }
+
+    /* GIM MENCOCOKKAN */
+    .match-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .match-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col h4 {
+      text-align: center;
+      color: var(--hijau-utama);
+      margin-bottom: 10px;
+    }
+
+    .match-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: var(--putih);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .match-btn.dipilih {
+      border-color: var(--emas-utama);
+      background: var(--emas-lembut);
+      box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.25);
+    }
+
+    .match-btn.cocok {
+      border-color: var(--hijau-sedang);
+      background: #d1e7dd;
+      color: var(--hijau-utama);
+      cursor: default;
+    }
+
+    .match-btn.salah {
+      border-color: #dc3545;
+      background: #f8d7da;
+    }
+
+    /* KOTAK NILAI & KETELADANAN */
+    .kotak-hikmah {
+      background: linear-gradient(135deg, var(--hijau-utama), #157347);
+      color: var(--putih);
+      padding: 20px;
+      border-radius: 14px;
+      border-left: 6px solid var(--emas-utama);
+      margin-top: 16px;
+    }
+
+    .hasil-skor-box {
+      text-align: center;
+      background: var(--emas-lembut);
+      border: 3px solid var(--emas-utama);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .angka-nilai {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--hijau-utama);
+      line-height: 1.1;
+    }
+
+    .status-kirim {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    pre.kode-gas {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--teks-abu);
+      font-size: 0.88rem;
+      margin-top: 30px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ISLAM NUSANTARA</h1>
+    <p>Sejarah Masuknya Islam di Nusantara • Mata Pelajaran SKI Kelas VI SD/MI</p>
+    <div class="badge-siswa" id="infoSiswaHeader">👤 Peserta Didik: Belum diisi (Silakan isi identitas)</div>
+  </header>
+
+  <nav aria-label="Navigasi Pembelajaran">
+    <button class="nav-btn aktif" onclick="bukaHalaman('beranda', this)">🏠 Beranda</button>
+    <button class="nav-btn" onclick="bukaHalaman('materi', this)">📖 Materi & Teori</button>
+    <button class="nav-btn" onclick="bukaHalaman('jalur', this)">⛵ Jalur & Wali Songo</button>
+    <button class="nav-btn" onclick="bukaHalaman('linimasa', this)">⏳ Linimasa & Video</button>
+    <button class="nav-btn" onclick="bukaHalaman('gim', this)">🧩 Gim Mencocokkan</button>
+    <button class="nav-btn" onclick="bukaHalaman('kuis', this)">📝 Kuis & Nilai</button>
+    <button class="nav-btn" onclick="bukaHalaman('refleksi', this)">🌟 Refleksi & Rekap</button>
+    <button class="nav-btn" onclick="bukaHalaman('panduanGuru', this)">⚙️ Pengaturan Guru</button>
+  </nav>
+
+  <main>
+    <!-- 1. HALAMAN PEMBUKA, IDENTITAS & TUJUAN PEMBELAJARAN -->
+    <section id="beranda" class="halaman aktif">
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">🕌 Assalamu'alaikum, Sahabat Pembelajar!</h2>
+        <p>
+          Selamat datang di media pembelajaran interaktif <strong>Sejarah Kebudayaan Islam (SKI) Kelas VI</strong>. 
+          Hari ini kita akan bertualang menelusuri jejak masuknya cahaya Islam ke kepulauan Nusantara yang damai, santun, dan penuh kearifan budaya.
+        </p>
+
+        <!-- Ilustrasi SVG Offline: Masjid Nusantara & Kapal Dagang -->
+        <div class="ilustrasi-box">
+          <svg viewBox="0 0 640 210" width="100%" height="185" role="img" aria-label="Ilustrasi Kapal Dagang dan Masjid Beratap Tumpang Nusantara">
+            <circle cx="530" cy="52" r="28" fill="#facc15" opacity="0.85" />
+            <path d="M0 155 Q 80 145, 160 155 T 320 155 T 480 155 T 640 155 L 640 210 L 0 210 Z" fill="#0284c7" />
+            <path d="M0 172 Q 90 162, 180 172 T 360 172 T 540 172 T 640 172 L 640 210 L 0 210 Z" fill="#0369a1" />
+            <path d="M330 165 Q 460 120, 640 145 L 640 175 L 330 175 Z" fill="#15803d" />
+            <path d="M95 148 L 225 148 L 205 168 L 115 168 Z" fill="#78350f" />
+            <rect x="156" y="75" width="6" height="73" fill="#451a03" />
+            <path d="M162 80 Q 210 105, 162 138 Z" fill="#ffffff" stroke="#d4a017" stroke-width="2" />
+            <path d="M154 88 Q 115 110, 154 136 Z" fill="#fef3c7" stroke="#d4a017" stroke-width="2" />
+            <text x="167" y="114" font-size="14" fill="#0f5132" font-weight="bold">☪</text>
+            <rect x="435" y="112" width="110" height="42" fill="#ffffff" stroke="#0f5132" stroke-width="2" />
+            <polygon points="425,112 490,85 555,112" fill="#0f5132" />
+            <polygon points="442,88 490,64 538,88" fill="#198754" />
+            <polygon points="462,66 490,46 518,66" fill="#d4a017" />
+            <circle cx="490" cy="39" r="5" fill="#d4a017" />
+            <rect x="480" y="130" width="20" height="24" rx="8" fill="#0f5132" />
+          </svg>
+          <div class="caption-gambar">Ilustrasi: Para pedagang dan mubalig berlayar menuju Nusantara dan berdakwah dengan damai menghargai budaya setempat.</div>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <h2 class="judul-bab">🎯 Capaian & Tujuan Pembelajaran</h2>
+        <p><strong>Capaian Pembelajaran:</strong> Peserta didik memahami sejarah masuknya Islam di Nusantara.</p>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Menjelaskan tiga teori utama masuknya Islam ke Nusantara (Gujarat, Makkah, dan Persia) beserta tokoh dan buktinya.</li>
+          <li>Mengidentifikasi enam saluran/jalur penyebaran Islam secara damai di Nusantara.</li>
+          <li>Meneladani peran ulama dan Wali Songo dalam menyebarkan Islam dengan santun dan bijaksana.</li>
+          <li>Mengurutkan peristiwa penting pada linimasa sejarah Islam di Nusantara.</li>
+        </ul>
+      </div>
+
+      <div class="kartu">
+        <h2 class="judul-bab">🪪 Identitas Peserta Didik</h2>
+        <p style="margin-bottom: 14px; color: var(--teks-abu);">Isi data dirimu terlebih dahulu sebelum memulai belajar agar nilaimu tercatat otomatis.</p>
+        <div class="grid-2">
+          <div class="form-grup">
+            <label for="namaSiswa">Nama Lengkap</label>
+            <input type="text" id="namaSiswa" placeholder="Contoh: Ahmad Fauzan" />
+          </div>
+          <div class="form-grup">
+            <label for="kelasSiswa">Kelas / No. Absen</label>
+            <input type="text" id="kelasSiswa" placeholder="Contoh: VI-A / 04" />
+          </div>
+        </div>
+        <div class="form-grup">
+          <label for="sekolahSiswa">Nama Madrasah / Sekolah</label>
+          <input type="text" id="sekolahSiswa" placeholder="Contoh: MIN 1 Nusantara" />
+        </div>
+        <div class="baris-tombol">
+          <button class="btn" onclick="simpanIdentitas()">✅ Simpan Identitas & Mulai Belajar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MATERI & TEORI MASUKNYA ISLAM -->
+    <section id="materi" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bab">🌏 Bagaimana Islam Masuk ke Nusantara?</h2>
+        <p>
+          Nusantara (Indonesia) berada di jalur pelayaran dan perdagangan internasional yang sangat ramai antara India, Arab, dan Tiongkok. 
+          Para pedagang Muslim dari berbagai negeri singgah di pelabuhan-pelabuhan Nusantara seperti <strong>Barus, Samudera Pasai, Malaka, dan Gresik</strong>.
+        </p>
+        <p style="margin-top: 10px;">
+          Mereka berdagang dengan jujur, ramah, bersih, dan tidak memaksa penduduk lokal. Akhlak mulia inilah yang membuat masyarakat Nusantara tertarik memeluk agama Islam secara sukarela.
+        </p>
+      </div>
+
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">📜 Tiga Teori Masuknya Islam di Nusantara</h2>
+        <p>Para sejarawan memiliki tiga pendapat utama mengenai kapan dan dari mana Islam pertama kali masuk ke Nusantara:</p>
+
+        <div class="grid-3">
+          <div class="kotak-teori">
+            <span class="tag">1. TEORI GUJARAT</span>
+            <h3>Abad ke-13 Masehi</h3>
+            <p><strong>Asal:</strong> Gujarat, India bagian barat.</p>
+            <p style="margin-top: 6px;"><strong>Tokoh Pendukung:</strong> Snouck Hurgronje, J. Pijnapel, dan W.F. Stutterheim.</p>
+            <p style="margin-top: 6px;"><strong>Bukti Sejarah:</strong></p>
+            <ul style="margin-left: 18px; font-size: 0.94rem;">
+              <li>Batu nisan <strong>Sultan Malik al-Saleh</strong> (raja Samudera Pasai, wafat 1297 M) bercorak batu nisan Gujarat.</li>
+              <li>Catatan perjalanan <strong>Marco Polo</strong> (1292 M) yang melihat penduduk Perlak sudah memeluk Islam.</li>
+            </ul>
+          </div>
+
+          <div class="kotak-teori">
+            <span class="tag">2. TEORI MAKKAH (ARAB)</span>
+            <h3>Abad ke-7 Masehi</h3>
+            <p><strong>Asal:</strong> Makkah / Jazirah Arab langsung.</p>
+            <p style="margin-top: 6px;"><strong>Tokoh Pendukung:</strong> Buya Hamka, J.C. van Leur, dan T.W. Arnold.</p>
+            <p style="margin-top: 6px;"><strong>Bukti Sejarah:</strong></p>
+            <ul style="margin-left: 18px; font-size: 0.94rem;">
+              <li>Berita Tiongkok (Dinasti Tang) mencatat adanya perkampungan pedagang Arab Muslim di pantai barat Sumatra (Barus) tahun 674 M.</li>
+              <li>Penggunaan gelar <strong>Al-Malik</strong> pada raja Samudera Pasai serta dominasi <strong>Mazhab Syafi'i</strong> yang sama dengan Makkah dan Mesir.</li>
+            </ul>
+          </div>
+
+          <div class="kotak-teori">
+            <span class="tag">3. TEORI PERSIA</span>
+            <h3>Abad ke-13 Masehi</h3>
+            <p><strong>Asal:</strong> Persia (sekarang negara Iran).</p>
+            <p style="margin-top: 6px;"><strong>Tokoh Pendukung:</strong> Hoesein Djajadiningrat dan Umar Amir Husen.</p>
+            <p style="margin-top: 6px;"><strong>Bukti Sejarah:</strong></p>
+            <ul style="margin-left: 18px; font-size: 0.94rem;">
+              <li>Persamaan budaya seperti tradisi <strong>Tabuik</strong> di Pariaman (Sumatra Barat) dan bubur Syura pada 10 Muharram.</li>
+              <li>Kesamaan istilah mengeja huruf Arab (<em>jabar, jeer, pesh</em>) serta ajaran tasawuf Syekh Siti Jenar yang mirip Al-Hallaj dari Persia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kotak-hikmah">
+          <strong>💡 Hikmah Berpikir Kritis:</strong> Ketiga teori tersebut saling melengkapi! Artinya, Islam masuk ke Nusantara secara bertahap sejak abad ke-7 Masehi melalui pedagang Arab, lalu berkembang pesat pada abad ke-13 Masehi dengan dukungan para ulama dari Gujarat dan Persia.
+        </div>
+
+        <div class="baris-tombol">
+          <button class="btn" onclick="bukaHalaman('jalur', document.querySelectorAll('.nav-btn')[2])">Lanjut ke Jalur Penyebaran & Wali Songo ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JALUR PENYEBARAN & WALI SONGO -->
+    <section id="jalur" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bab">🛤️ 6 Jalur Penyebaran Islam di Nusantara</h2>
+        <p>Islam tersebar luas tanpa peperangan melalui enam saluran damai berikut:</p>
+        <div class="grid-2">
+          <div class="kotak-jalur">
+            <h3>1. Perdagangan ⛵</h3>
+            <p>Pedagang Muslim berinteraksi di bandar pelabuhan. Kejujuran dan amanah mereka membuat penduduk tertarik belajar Islam.</p>
+          </div>
+          <div class="kotak-jalur">
+            <h3>2. Perkawinan 💍</h3>
+            <p>Pedagang Muslim menikah dengan putri bangsawan atau penduduk setempat setelah mengucapkan syahadat, sehingga terbentuk keluarga Muslim.</p>
+          </div>
+          <div class="kotak-jalur">
+            <h3>3. Pendidikan 🏫</h3>
+            <p>Para ulama mendirikan <strong>pesantren, surau, dan dayah</strong> untuk mendidik santri dari berbagai daerah agar kelak berdakwah di kampung halamannya.</p>
+          </div>
+          <div class="kotak-jalur">
+            <h3>4. Tasawuf 🤲</h3>
+            <p>Para sufi mengajarkan kedekatan hati kepada Allah Swt. dengan akhlak lembut dan kesederhanaan yang mudah dipahami masyarakat Nusantara.</p>
+          </div>
+          <div class="kotak-jalur">
+            <h3>5. Seni dan Budaya 🎭</h3>
+            <p>Dakwah dipadukan dengan kesenian lokal seperti wayang kulit, gamelan, tembang macapat (<em>Ilir-Ilir, Tombo Ati</em>), serta ukiran kaligrafi.</p>
+          </div>
+          <div class="kotak-jalur">
+            <h3>6. Dakwah Langsung 🕌</h3>
+            <p>Para mubalig dan ulama berkeliling menyebarkan ajaran Islam dengan keteladanan, musyawarah, dan sikap saling menghormati.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">🌟 Peran Ulama dan Wali Songo</h2>
+        <p>
+          <strong>Wali Songo</strong> berarti sembilan wali (kekasih Allah) yang berdakwah menyebarkan Islam di Pulau Jawa pada abad ke-15 hingga ke-16 Masehi dengan cara yang sangat bijaksana dan menghargai budaya setempat:
+        </p>
+
+        <div class="grid-3">
+          <div class="wali-card">
+            <h3>1. Sunan Gresik</h3>
+            <p><small>Maulana Malik Ibrahim</small><br/>Perintis dakwah di Jawa, ahli pertanian & pengobatan gratis bagi rakyat.</p>
+          </div>
+          <div class="wali-card">
+            <h3>2. Sunan Ampel</h3>
+            <p><small>Raden Rahmat</small><br/>Mendirikan Pesantren Ampeldenta dan mengajarkan falsafah <em>Moh Limo</em>.</p>
+          </div>
+          <div class="wali-card">
+            <h3>3. Sunan Bonang</h3>
+            <p><small>Raden Makhdum Ibrahim</small><br/>Berdakwah melalui gamelan bonang dan tembang <em>Tombo Ati</em>.</p>
+          </div>
+          <div class="wali-card">
+            <h3>4. Sunan Drajat</h3>
+            <p><small>Raden Qasim</small><br/>Menekankan kepedulian sosial: menolong fakir miskin dan anak yatim.</p>
+          </div>
+          <div class="wali-card">
+            <h3>5. Sunan Kudus</h3>
+            <p><small>Ja'far Shadiq</small><br/>Menghormati umat Hindu dengan melarang menyembelih sapi saat Idul Adha di Kudus.</p>
+          </div>
+          <div class="wali-card">
+            <h3>6. Sunan Giri</h3>
+            <p><small>Raden Paku</small><br/>Menciptakan permainan anak bernuansa Islami seperti <em>Cublak-Cublak Suweng</em>.</p>
+          </div>
+          <div class="wali-card">
+            <h3>7. Sunan Kalijaga</h3>
+            <p><small>Raden Said</small><br/>Berdakwah lewat pertunjukan wayang kulit dan pakaian adat takwa.</p>
+          </div>
+          <div class="wali-card">
+            <h3>8. Sunan Muria</h3>
+            <p><small>Raden Umar Said</small><br/>Berdakwah kepada masyarakat pedesaan dan nelayan di lereng Gunung Muria.</p>
+          </div>
+          <div class="wali-card">
+            <h3>9. Sunan Gunung Jati</h3>
+            <p><small>Syarif Hidayatullah</small><br/>Menyebarkan Islam di Jawa Barat (Cirebon & Banten) serta membangun masjid dan pelabuhan.</p>
+          </div>
+        </div>
+
+        <div class="baris-tombol">
+          <button class="btn" onclick="bukaHalaman('linimasa', document.querySelectorAll('.nav-btn')[3])">Lanjut ke Linimasa & Video ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LINIMASA & VIDEO PEMBELAJARAN -->
+    <section id="linimasa" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bab">⏳ Linimasa Sejarah Masuknya Islam di Nusantara</h2>
+        <div class="linimasa">
+          <div class="item-linimasa">
+            <span class="tahun-badge">Abad ke-7 Masehi (674 M)</span>
+            <h3 style="margin-top: 6px;">Perkampungan Muslim Arab di Barus</h3>
+            <p>Pedagang Muslim Arab mulai singgah dan bermukim di pesisir barat Sumatra (Barus/Fansur) menurut catatan Dinasti Tang.</p>
+          </div>
+          <div class="item-linimasa">
+            <span class="tahun-badge">Abad ke-11 Masehi (1082 M)</span>
+            <h3 style="margin-top: 6px;">Makam Fatimah binti Maimun</h3>
+            <p>Ditemukannya batu nisan berhuruf Arab di Leran, Gresik (Jawa Timur), bukti awal kehadiran komunitas Muslim di Pulau Jawa.</p>
+          </div>
+          <div class="item-linimasa">
+            <span class="tahun-badge">Abad ke-13 Masehi (1267 M)</span>
+            <h3 style="margin-top: 6px;">Berdirinya Kerajaan Samudera Pasai</h3>
+            <p>Kerajaan Islam pertama di Nusantara berdiri di Aceh dengan raja pertamanya <strong>Sultan Malik al-Saleh</strong>.</p>
+          </div>
+          <div class="item-linimasa">
+            <span class="tahun-badge">Abad ke-15 hingga ke-16 Masehi</span>
+            <h3 style="margin-top: 6px;">Era Dakwah Wali Songo & Kerajaan Demak</h3>
+            <p>Islam berkembang pesat di Pulau Jawa melalui pesantren dan akulturasi budaya yang damai, lalu menyebar ke Kalimantan, Sulawesi, dan Maluku.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">🎬 Video Pembelajaran Interaktif</h2>
+        <p>Simak video pembelajaran sejarah masuknya Islam di Nusantara berikut ini (memerlukan koneksi internet), atau tempel tautan video YouTube pilihan Bapak/Ibu Guru:</p>
+        
+        <div class="form-grup" style="margin-top: 12px;">
+          <label for="inputVideoUrl">Ganti Tautan Video YouTube (Opsional untuk Guru):</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="text" id="inputVideoUrl" placeholder="Tempel link YouTube di sini, lalu klik Muat Video..." style="flex: 1; min-width: 220px;" />
+            <button class="btn btn-emas" onclick="gantiVideo()">▶ Muat Video</button>
+          </div>
+        </div>
+
+        <div class="video-wrapper">
+          <iframe id="frameVideo" src="https://www.youtube.com/embed/videoseries?list=PL8dPuuaLjXtNjasccl-WajpONGX3zoY4M" title="Video Pembelajaran Sejarah Masuknya Islam di Nusantara" allowfullscreen></iframe>
+        </div>
+        <p class="caption-gambar">Catatan: Jika sedang luring (offline), kamu tetap dapat mempelajari seluruh ringkasan materi, gim mencocokkan, dan kuis tanpa kendala.</p>
+
+        <div class="baris-tombol">
+          <button class="btn" onclick="bukaHalaman('gim', document.querySelectorAll('.nav-btn')[4])">Mainkan Gim Mencocokkan ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERMAINAN MENCOCOKKAN MATERI -->
+    <section id="gim" class="halaman">
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">🧩 Gim Mencocokkan Kartu Sejarah</h2>
+        <p>
+          <strong>Cara Bermain:</strong> Klik satu kartu di kolom kiri (<strong>Konsep / Tokoh</strong>), lalu klik pasangannya yang tepat di kolom kanan (<strong>Keterangan / Bukti</strong>). Cocokkan ke-5 pasangan untuk meraih skor maksimal!
+        </p>
+
+        <div style="margin-top: 12px; font-weight: 700; color: var(--hijau-utama);">
+          Pasangan Berhasil: <span id="skorGimTeks">0</span> / 5 &nbsp;|&nbsp; Skor Gim: <span id="nilaiGimTeks">0</span> poin
+        </div>
+
+        <div class="match-container">
+          <div class="match-col" id="kolomKiri">
+            <h4>Kartu Konsep / Tokoh</h4>
+          </div>
+          <div class="match-col" id="kolomKanan">
+            <h4>Kartu Keterangan / Bukti</h4>
+          </div>
+        </div>
+
+        <div class="baris-tombol">
+          <button class="btn btn-garis" onclick="acakGim()">🔄 Acak Ulang Kartu</button>
+          <button class="btn" onclick="bukaHalaman('kuis', document.querySelectorAll('.nav-btn')[5])">Lanjut ke Kuis Evaluasi ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KUIS PILIHAN GANDA & EVALUASI OTOMATIS -->
+    <section id="kuis" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bab">📝 Kuis Pilihan Ganda SKI Kelas VI</h2>
+        <p style="margin-bottom: 16px;">Pilihlah satu jawaban yang paling benar pada setiap soal di bawah ini!</p>
+
+        <div id="wadahSoal"></div>
+
+        <div class="baris-tombol">
+          <button class="btn" onclick="hitungNilaiKuis()">🏆 Periksa Jawaban & Hitung Nilai</button>
+          <button class="btn btn-garis" onclick="resetKuis()">🔄 Ulangi Kuis</button>
+        </div>
+
+        <div id="kotakHasilKuis" class="hasil-skor-box" style="display: none;">
+          <p style="font-weight: 700; color: var(--hijau-utama);">HASIL EVALUASI PEMBELAJARAN</p>
+          <div class="angka-nilai" id="tampilNilaiAkhir">0</div>
+          <p id="tampilRincianNilai" style="margin-top: 6px; font-weight: 600;"></p>
+          <p id="tampilPredikat" style="margin-top: 8px; color: var(--teks-abu);"></p>
+          <div class="baris-tombol" style="justify-content: center;">
+            <button class="btn btn-emas" onclick="bukaHalaman('refleksi', document.querySelectorAll('.nav-btn')[6])">Lanjut ke Refleksi & Kirim Nilai ➔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REFLEKSI PEMBELAJARAN & INTEGRASI GOOGLE SPREADSHEET / DOCS -->
+    <section id="refleksi" class="halaman">
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">🌟 Refleksi & Keteladanan Sikap</h2>
+        <p>Setelah mempelajari sejarah masuknya Islam di Nusantara, tuliskan pemahaman dan sikap baik yang akan kamu amalkan:</p>
+
+        <div class="form-grup" style="margin-top: 14px;">
+          <label for="refleksi1">1. Menurutmu, mengapa masyarakat Nusantara menerima Islam dengan damai tanpa peperangan?</label>
+          <textarea id="refleksi1" rows="3" placeholder="Tuliskan pendapatmu dengan bahasamu sendiri..."></textarea>
+        </div>
+
+        <div class="form-grup">
+          <label for="refleksi2">2. Sikap teladan apa dari para ulama/Wali Songo yang ingin kamu praktikkan di sekolah dan rumah?</label>
+          <textarea id="refleksi2" rows="3" placeholder="Contoh: Menghormati teman yang berbeda budaya, berkata jujur saat berdagang/bermain..."></textarea>
+        </div>
+
+        <div class="form-grup">
+          <label for="perasaanBelajar">3. Bagaimana perasaanmu mengikuti pembelajaran hari ini?</label>
+          <select id="perasaanBelajar">
+            <option value="Sangat Senang & Paham">😊 Sangat Senang & Paham</option>
+            <option value="Senang & Cukup Paham">🙂 Senang & Cukup Paham</option>
+            <option value="Ingin Belajar Lebih Dalam Lagi">🤔 Ingin Belajar Lebih Dalam Lagi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <h2 class="judul-bab">📊 Rekap Nilai ke Google Spreadsheet & Dokumen</h2>
+        <p style="color: var(--teks-abu); margin-bottom: 12px;">
+          Klik tombol <strong>Kirim Nilai ke Google Spreadsheet</strong> agar hasil belajarmu langsung masuk ke rekap nilai Bapak/Ibu Guru.
+        </p>
+
+        <div style="background: var(--hijau-muda); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
+          <p><strong>Ringkasan Data Terkirim:</strong></p>
+          <p id="ringkasanKirim">Nama: - | Kelas: - | Skor Gim: 0 | Nilai Kuis: 0 | Nilai Akhir: 0</p>
+        </div>
+
+        <div class="baris-tombol">
+          <button class="btn" onclick="kirimKeSpreadsheet()">📤 Kirim Nilai ke Google Spreadsheet</button>
+          <a id="btnBukaSpreadsheet" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener noreferrer" class="btn btn-emas">📊 Buka Google Spreadsheet</a>
+          <a id="btnBukaDocs" href="https://docs.google.com/document/" target="_blank" rel="noopener noreferrer" class="btn btn-garis">📄 Buka Google Dokumen (LKPD)</a>
+        </div>
+
+        <div id="statusKirim" class="status-kirim"></div>
+      </div>
+    </section>
+
+    <!-- 8. PANDUAN & KONFIGURASI GURU (TERINTEGRASI LANGSUNG) -->
+    <section id="panduanGuru" class="halaman">
+      <div class="kartu kartu-emas">
+        <h2 class="judul-bab">⚙️ Pengaturan Tautan & Google Apps Script (Khusus Guru)</h2>
+        <p>Bapak/Ibu Guru dapat mengatur tautan Google Spreadsheet, Google Dokumen (LKPD), dan URL Web App Google Apps Script langsung dari menu ini tanpa perlu mengedit kode HTML:</p>
+
+        <div class="form-grup" style="margin-top: 14px;">
+          <label for="setUrlScript">URL Web App Google Apps Script:</label>
+          <input type="text" id="setUrlScript" placeholder="https://script.google.com/macros/s/...../exec" />
+        </div>
+        <div class="form-grup">
+          <label for="setUrlSheet">Tautan Google Spreadsheet Rekap Nilai:</label>
+          <input type="text" id="setUrlSheet" placeholder="https://docs.google.com/spreadsheets/d/..." />
+        </div>
+        <div class="form-grup">
+          <label for="setUrlDocs">Tautan Google Dokumen (LKPD / Materi):</label>
+          <input type="text" id="setUrlDocs" placeholder="https://docs.google.com/document/d/..." />
+        </div>
+
+        <div class="baris-tombol">
+          <button class="btn" onclick="simpanKonfigurasiGuru()">💾 Simpan Pengaturan Tautan</button>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <h2 class="judul-bab">📋 Kode Google Apps Script (Salin ke Spreadsheet)</h2>
+        <p>1. Buat Google Spreadsheet baru dengan header Baris 1: <strong>Waktu | Nama Siswa | Kelas | Sekolah | Skor Gim | Nilai Kuis | Nilai Akhir | Refleksi 1 | Refleksi 2 | Perasaan Belajar</strong>.</p>
+        <p>2. Klik <strong>Ekstensi → Apps Script</strong>, lalu tempel kode berikut dan pilih <strong>Terapkan → Aplikasi Web (Akses: Siapa saja)</strong>:</p>
+        <pre class="kode-gas" id="blokKodeGas">function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      data.waktu,
+      data.nama,
+      data.kelas,
+      data.sekolah,
+      data.skorGim,
+      data.nilaiKuis,
+      data.nilaiAkhir,
+      data.refleksi1,
+      data.refleksi2,
+      data.perasaan
+    ]);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "sukses" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "gagal", pesan: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        <div class="baris-tombol">
+          <button class="btn btn-emas" onclick="salinKodeGas()">📋 Salin Kode Apps Script</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Media Pembelajaran Interaktif SKI Kelas VI SD/MI • Materi: Islam Nusantara (Sejarah Masuknya Islam di Nusantara)
+  </footer>
+
+  <script>
+    /* =====================================================================
+       KONFIGURASI DEFAULT & PENYIMPANAN LOKAL GURU
+       ===================================================================== */
+    const KONFIGURASI_DEFAULT = {
+      URL_APPS_SCRIPT: "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI",
+      URL_GOOGLE_SPREADSHEET: "https://docs.google.com/spreadsheets/",
+      URL_GOOGLE_DOKUMEN: "https://docs.google.com/document/"
+    };
+
+    let KONFIGURASI = JSON.parse(localStorage.getItem("ski_kelas6_konfig")) || KONFIGURASI_DEFAULT;
+
+    function terapkanTautan() {
+      document.getElementById("btnBukaSpreadsheet").href = KONFIGURASI.URL_GOOGLE_SPREADSHEET;
+      document.getElementById("btnBukaDocs").href = KONFIGURASI.URL_GOOGLE_DOKUMEN;
+      if (!KONFIGURASI.URL_APPS_SCRIPT.includes("PASTE_URL")) {
+        document.getElementById("setUrlScript").value = KONFIGURASI.URL_APPS_SCRIPT;
+      }
+      document.getElementById("setUrlSheet").value = KONFIGURASI.URL_GOOGLE_SPREADSHEET;
+      document.getElementById("setUrlDocs").value = KONFIGURASI.URL_GOOGLE_DOKUMEN;
+    }
+
+    function simpanKonfigurasiGuru() {
+      const scriptUrl = document.getElementById("setUrlScript").value.trim() || KONFIGURASI_DEFAULT.URL_APPS_SCRIPT;
+      const sheetUrl = document.getElementById("setUrlSheet").value.trim() || KONFIGURASI_DEFAULT.URL_GOOGLE_SPREADSHEET;
+      const docsUrl = document.getElementById("setUrlDocs").value.trim() || KONFIGURASI_DEFAULT.URL_GOOGLE_DOKUMEN;
+
+      KONFIGURASI = {
+        URL_APPS_SCRIPT: scriptUrl,
+        URL_GOOGLE_SPREADSHEET: sheetUrl,
+        URL_GOOGLE_DOKUMEN: docsUrl
+      };
+      localStorage.setItem("ski_kelas6_konfig", JSON.stringify(KONFIGURASI));
+      terapkanTautan();
+      alert("✅ Pengaturan tautan Google Spreadsheet & Dokumen berhasil disimpan!");
+    }
+
+    function salinKodeGas() {
+      const teks = document.getElementById("blokKodeGas").textContent;
+      navigator.clipboard.writeText(teks).then(() => {
+        alert("📋 Kode Google Apps Script berhasil disalin ke clipboard!");
+      });
+    }
+
+    /* =====================================================================
+       STATE DATA PESERTA DIDIK
+       ===================================================================== */
+    let dataSiswa = {
+      nama: "",
+      kelas: "",
+      sekolah: "",
+      skorGim: 0,
+      nilaiKuis: 0,
+      nilaiAkhir: 0
+    };
+
+    /* =====================================================================
+       NAVIGASI HALAMAN
+       ===================================================================== */
+    function bukaHalaman(idHalaman, tombolKlik) {
+      document.querySelectorAll(".halaman").forEach(el => el.classList.remove("aktif"));
+      document.getElementById(idHalaman).classList.add("aktif");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("aktif"));
+      if (tombolKlik) tombolKlik.classList.add("aktif");
+
+      perbaruiRingkasan();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function simpanIdentitas() {
+      const nama = document.getElementById("namaSiswa").value.trim();
+      const kelas = document.getElementById("kelasSiswa").value.trim();
+      const sekolah = document.getElementById("sekolahSiswa").value.trim();
+
+      if (!nama || !kelas) {
+        alert("Mohon isi Nama Lengkap dan Kelas terlebih dahulu ya!");
+        return;
+      }
+
+      dataSiswa.nama = nama;
+      dataSiswa.kelas = kelas;
+      dataSiswa.sekolah = sekolah || "-";
+
+      localStorage.setItem("ski_kelas6_identitas", JSON.stringify(dataSiswa));
+      document.getElementById("infoSiswaHeader").textContent = `👤 ${dataSiswa.nama} (${dataSiswa.kelas})`;
+      perbaruiRingkasan();
+      bukaHalaman("materi", document.querySelectorAll(".nav-btn")[1]);
+    }
+
+    /* =====================================================================
+       GANTI VIDEO YOUTUBE DINAMIS
+       ===================================================================== */
+    function gantiVideo() {
+      const url = document.getElementById("inputVideoUrl").value.trim();
+      if (!url) {
+        alert("Tempelkan tautan YouTube terlebih dahulu.");
+        return;
+      }
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      if (match && match[1]) {
+        document.getElementById("frameVideo").src = `https://www.youtube.com/embed/${match[1]}`;
+      } else {
+        alert("Tautan YouTube tidak dikenali. Pastikan menggunakan link video YouTube yang valid.");
+      }
+    }
+
+    /* =====================================================================
+       PERMAINAN MENCOCOKKAN MATERI (5 PASANG)
+       ===================================================================== */
+    const dataPasangan = [
+      { id: 1, kiri: "Teori Makkah (Buya Hamka)", kanan: "Islam masuk abad ke-7 M langsung dari Arab; bukti Mazhab Syafi'i & perkampungan Barus" },
+      { id: 2, kiri: "Teori Gujarat (Snouck Hurgronje)", kanan: "Batu nisan Sultan Malik al-Saleh bercorak India bagian barat (abad ke-13 M)" },
+      { id: 3, kiri: "Teori Persia (Hoesein Djajadiningrat)", kanan: "Kesamaan tradisi budaya Tabuik di Pariaman dan peringatan 10 Muharram" },
+      { id: 4, kiri: "Sunan Kalijaga", kanan: "Berdakwah melalui seni pertunjukan wayang kulit dan budaya setempat" },
+      { id: 5, kiri: "Jalur Pendidikan", kanan: "Pendirian pesantren, surau, dan dayah untuk mencetak kader mubalig" }
+    ];
+
+    let terpilihKiri = null;
+    let jumlahCocok = 0;
+
+    function acakGim() {
+      terpilihKiri = null;
+      jumlahCocok = 0;
+      dataSiswa.skorGim = 0;
+      document.getElementById("skorGimTeks").textContent = "0";
+      document.getElementById("nilaiGimTeks").textContent = "0";
+
+      const kolomKiri = document.getElementById("kolomKiri");
+      const kolomKanan = document.getElementById("kolomKanan");
+      kolomKiri.innerHTML = "<h4>Kartu Konsep / Tokoh</h4>";
+      kolomKanan.innerHTML = "<h4>Kartu Keterangan / Bukti</h4>";
+
+      const acakKiri = [...dataPasangan].sort(() => Math.random() - 0.5);
+      const acakKanan = [...dataPasangan].sort(() => Math.random() - 0.5);
+
+      acakKiri.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "match-btn";
+        btn.textContent = item.kiri;
+        btn.dataset.id = item.id;
+        btn.onclick = () => pilihKiri(btn);
+        kolomKiri.appendChild(btn);
+      });
+
+      acakKanan.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "match-btn";
+        btn.textContent = item.kanan;
+        btn.dataset.id = item.id;
+        btn.onclick = () => pilihKanan(btn);
+        kolomKanan.appendChild(btn);
+      });
+    }
+
+    function pilihKiri(btn) {
+      if (btn.classList.contains("cocok")) return;
+      document.querySelectorAll("#kolomKiri .match-btn").forEach(b => b.classList.remove("dipilih"));
+      btn.classList.add("dipilih");
+      terpilihKiri = btn;
+    }
+
+    function pilihKanan(btnKanan) {
+      if (btnKanan.classList.contains("cocok")) return;
+      if (!terpilihKiri) {
+        alert("Klik dulu salah satu kartu di kolom kiri!");
+        return;
+      }
+
+      if (terpilihKiri.dataset.id === btnKanan.dataset.id) {
+        terpilihKiri.classList.remove("dipilih");
+        terpilihKiri.classList.add("cocok");
+        btnKanan.classList.add("cocok");
+        terpilihKiri = null;
+        jumlahCocok++;
+        dataSiswa.skorGim = jumlahCocok * 20;
+        document.getElementById("skorGimTeks").textContent = jumlahCocok;
+        document.getElementById("nilaiGimTeks").textContent = dataSiswa.skorGim;
+        perbaruiRingkasan();
+      } else {
+        btnKanan.classList.add("salah");
+        setTimeout(() => btnKanan.classList.remove("salah"), 450);
+      }
+    }
+
+    /* =====================================================================
+       BANK SOAL KUIS PILIHAN GANDA (10 SOAL SKI KELAS VI)
+       ===================================================================== */
+    const bankSoal = [
+      {
+        tanya: "1. Cara utama masuknya agama Islam ke wilayah Nusantara yang membuat masyarakat lokal tertarik memeluk Islam secara sukarela adalah...",
+        opsi: ["Penaklukan melalui peperangan besar", "Perdagangan dan dakwah yang damai serta santun", "Pemaksaan pajak oleh kerajaan asing", "Isolasi wilayah pelabuhan dari pedagang luar"],
+        kunci: 1
+      },
+      {
+        tanya: "2. Tokoh ulama dan sejarawan Indonesia yang mengemukakan Teori Makkah bahwa Islam masuk ke Nusantara sejak abad ke-7 Masehi langsung dari Arab adalah...",
+        opsi: ["Snouck Hurgronje", "Hoesein Djajadiningrat", "Buya Hamka", "Marco Polo"],
+        kunci: 2
+      },
+      {
+        tanya: "3. Salah satu bukti sejarah yang mendukung Teori Gujarat adalah...",
+        opsi: ["Tradisi Tabuik di Pariaman pada 10 Muharram", "Batu nisan Sultan Malik al-Saleh yang bercorak Gujarat", "Perkampungan pedagang Arab di Barus tahun 674 M", "Pertunjukan wayang kulit oleh Sunan Kalijaga"],
+        kunci: 1
+      },
+      {
+        tanya: "4. Teori Persia menyatakan bahwa Islam masuk ke Nusantara dibawa oleh pedagang dari Persia (Iran). Bukti budayanya di Nusantara adalah...",
+        opsi: ["Peringatan 10 Muharram / tradisi Tabuik di Sumatra Barat", "Penggunaan gelar Al-Malik pada raja Samudera Pasai", "Batu nisan Fatimah binti Maimun di Gresik", "Arsitektur masjid beratap limas di Demak"],
+        kunci: 0
+      },
+      {
+        tanya: "5. Kerajaan Islam pertama di Nusantara yang berdiri di Aceh pada abad ke-13 Masehi adalah...",
+        opsi: ["Kerajaan Demak", "Kerajaan Gowa-Tallo", "Kerajaan Samudera Pasai", "Kerajaan Ternate"],
+        kunci: 2
+      },
+      {
+        tanya: "6. Saluran penyebaran Islam yang dilakukan dengan cara mendirikan pesantren, surau, dan dayah untuk mencetak kader ulama disebut jalur...",
+        opsi: ["Perkawinan", "Pendidikan", "Perdagangan", "Tasawuf"],
+        kunci: 1
+      },
+      {
+        tanya: "7. Wali Songo yang berdakwah dengan sangat bijaksana memanfaatkan seni pertunjukan wayang kulit dan tembang Ilir-Ilir adalah...",
+        opsi: ["Sunan Kalijaga", "Sunan Gresik", "Sunan Kudus", "Sunan Gunung Jati"],
+        kunci: 0
+      },
+      {
+        tanya: "8. Keteladanan sikap toleransi tinggi ditunjukkan oleh Sunan Kudus kepada masyarakat Hindu di Kudus dengan cara...",
+        opsi: ["Melarang penggunaan alat musik gamelan", "Menganjurkan tidak menyembelih sapi saat Idul Adha untuk menghormati umat Hindu", "Menutup semua pelabuhan dagang di pesisir utara Jawa", "Mewajibkan seluruh rakyat pindah ke pesantren"],
+        kunci: 1
+      },
+      {
+        tanya: "9. Sunan Ampel mendirikan Pesantren Ampeldenta di Surabaya dan terkenal dengan ajaran budi pekerti luhur yang disebut...",
+        opsi: ["Bhinneka Tunggal Ika", "Moh Limo (menjauhi lima perbuatan tercela)", "Sumpah Palapa", "Tri Hita Karana"],
+        kunci: 1
+      },
+      {
+        tanya: "10. Sikap terbaik yang dapat kita teladani sebagai pelajar kelas VI dari sejarah masuknya Islam di Nusantara adalah...",
+        opsi: ["Merasa budaya daerah sendiri paling unggul dari daerah lain", "Menyebarkan kebaikan dengan akhlak mulia, santun, dan menghargai perbedaan", "Menolak berteman dengan teman yang berbeda suku", "Hanya mau belajar sejarah dari luar negeri saja"],
+        kunci: 1
+      }
+    ];
+
+    function muatKuis() {
+      const wadah = document.getElementById("wadahSoal");
+      wadah.innerHTML = "";
+      bankSoal.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "soal-item";
+        let opsiHTML = `<p style="font-weight: 700; margin-bottom: 8px;">${item.tanya}</p>`;
+        item.opsi.forEach((teksOpsi, idxOpsi) => {
+          opsiHTML += `
+            <label class="opsi-label">
+              <input type="radio" name="soal_${idx}" value="${idxOpsi}" />
+              <span>${String.fromCharCode(65 + idxOpsi)}. ${teksOpsi}</span>
+            </label>
+          `;
+        });
+        div.innerHTML = opsiHTML;
+        wadah.appendChild(div);
+      });
+    }
+
+    function hitungNilaiKuis() {
+      let benar = 0;
+      let terjawab = 0;
+
+      bankSoal.forEach((item, idx) => {
+        const dipilih = document.querySelector(`input[name="soal_${idx}"]:checked`);
+        if (dipilih) {
+          terjawab++;
+          if (parseInt(dipilih.value) === item.kunci) {
+            benar++;
+          }
+        }
+      });
+
+      if (terjawab < bankSoal.length) {
+        alert(`Masih ada ${bankSoal.length - terjawab} soal yang belum dijawab. Yuk lengkapi semua soal terlebih dahulu!`);
+        return;
+      }
+
+      const nilaiKuis = benar * 10;
+      dataSiswa.nilaiKuis = nilaiKuis;
+      dataSiswa.nilaiAkhir = Math.round((nilaiKuis * 0.8) + (dataSiswa.skorGim * 0.2));
+
+      document.getElementById("tampilNilaiAkhir").textContent = dataSiswa.nilaiAkhir;
+      document.getElementById("tampilRincianNilai").textContent =
+        `Jawaban Kuis Benar: ${benar}/${bankSoal.length} (${nilaiKuis} poin) | Skor Gim: ${dataSiswa.skorGim} poin`;
+
+      let predikat = "";
+      if (dataSiswa.nilaiAkhir >= 90) {
+        predikat = "🌟 Mumtaz (Istimewa)! Pemahaman sejarah dan keteladananmu luar biasa.";
+      } else if (dataSiswa.nilaiAkhir >= 75) {
+        predikat = "👏 Jayyid Jiddan (Sangat Baik)! Pertahankan semangat belajarmu.";
+      } else {
+        predikat = "💪 Tetap Semangat! Kamu boleh membaca ulang materi dan mencoba kuis lagi.";
+      }
+
+      document.getElementById("tampilPredikat").textContent = predikat;
+      document.getElementById("kotakHasilKuis").style.display = "block";
+      perbaruiRingkasan();
+    }
+
+    function resetKuis() {
+      muatKuis();
+      dataSiswa.nilaiKuis = 0;
+      dataSiswa.nilaiAkhir = 0;
+      document.getElementById("kotakHasilKuis").style.display = "none";
+      perbaruiRingkasan();
+    }
+
+    function perbaruiRingkasan() {
+      const nama = dataSiswa.nama || document.getElementById("namaSiswa").value.trim() || "Belum diisi";
+      const kelas = dataSiswa.kelas || document.getElementById("kelasSiswa").value.trim() || "-";
+      dataSiswa.nilaiAkhir = Math.round((dataSiswa.nilaiKuis * 0.8) + (dataSiswa.skorGim * 0.2));
+      document.getElementById("ringkasanKirim").textContent =
+        `Nama: ${nama} | Kelas: ${kelas} | Skor Gim: ${dataSiswa.skorGim} | Nilai Kuis: ${dataSiswa.nilaiKuis} | Nilai Akhir: ${dataSiswa.nilaiAkhir}`;
+    }
+
+    /* =====================================================================
+       PENGIRIMAN DATA KE GOOGLE SPREADSHEET VIA GOOGLE APPS SCRIPT
+       ===================================================================== */
+    async function kirimKeSpreadsheet() {
+      const nama = dataSiswa.nama || document.getElementById("namaSiswa").value.trim();
+      const kelas = dataSiswa.kelas || document.getElementById("kelasSiswa").value.trim();
+      const sekolah = dataSiswa.sekolah || document.getElementById("sekolahSiswa").value.trim() || "-";
+      const refleksi1 = document.getElementById("refleksi1").value.trim();
+      const refleksi2 = document.getElementById("refleksi2").value.trim();
+      const perasaan = document.getElementById("perasaanBelajar").value;
+      const statusBox = document.getElementById("statusKirim");
+
+      if (!nama || !kelas) {
+        alert("Isi dulu Nama Lengkap dan Kelas pada halaman Beranda sebelum mengirim nilai!");
+        bukaHalaman("beranda", document.querySelectorAll(".nav-btn")[0]);
+        return;
+      }
+
+      const payload = {
+        waktu: new Date().toLocaleString("id-ID"),
+        nama: nama,
+        kelas: kelas,
+        sekolah: sekolah,
+        skorGim: dataSiswa.skorGim,
+        nilaiKuis: dataSiswa.nilaiKuis,
+        nilaiAkhir: dataSiswa.nilaiAkhir,
+        refleksi1: refleksi1 || "-",
+        refleksi2: refleksi2 || "-",
+        perasaan: perasaan
+      };
+
+      localStorage.setItem("ski_kelas6_rekap_terakhir", JSON.stringify(payload));
+
+      statusBox.style.display = "block";
+      statusBox.style.background = "#fff3cd";
+      statusBox.style.color = "#664d03";
+      statusBox.textContent = "⏳ Sedang mengirim hasil evaluasi ke Google Spreadsheet...";
+
+      if (KONFIGURASI.URL_APPS_SCRIPT.includes("PASTE_URL")) {
+        statusBox.style.background = "#d1e7dd";
+        statusBox.style.color = "#0f5132";
+        statusBox.innerHTML = "✅ <strong>Tersimpan di Perangkat (Mode Offline)!</strong><br/>Catatan Guru: Buka tab <strong>⚙️ Pengaturan Guru</strong> di menu atas untuk menempelkan URL Web App Google Apps Script agar nilai terkirim otomatis ke Google Spreadsheet.";
+        return;
+      }
+
+      try {
+        await fetch(KONFIGURASI.URL_APPS_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        statusBox.style.background = "#d1e7dd";
+        statusBox.style.color = "#0f5132";
+        statusBox.innerHTML = `✅ <strong>Alhamdulillah! Nilai ananda ${nama} (${kelas}) berhasil dikirim ke Google Spreadsheet!</strong>`;
+      } catch (err) {
+        statusBox.style.background = "#f8d7da";
+        statusBox.style.color = "#842029";
+        statusBox.textContent = "⚠️ Koneksi internet terputus. Data sudah disimpan di perangkat dan dapat dikirim ulang saat terhubung internet.";
+      }
+    }
+
+    // Inisialisasi saat halaman dibuka
+    terapkanTautan();
+    acakGim();
+    muatKuis();
+  </script>
+</body>
+</html>
